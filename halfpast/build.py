@@ -11,7 +11,7 @@ SRC = os.path.join(ROOT, "src")
 OUT = os.path.join(ROOT, "public")
 HOST = "https://halfpast.shawlabs.dev"
 EMAIL = "halfpast@shawlabs.dev"
-UPDATED = "24 November 2026"
+UPDATED = "4 December 2026"
 
 # Sign-ups are open: /join shows the form. Set False to show the email route.
 # The form posts to our own /api/join (api/join.js), which passes it on to the
@@ -99,7 +99,7 @@ INDEX = f"""
       {when("19:30", "Friday. Getting ready.")}
       <h1>Good nights,<br><span>well kept.</span></h1>
       <p class="lede">A drinks tracker for nights out. Two taps a drink, points for a good pace, a receipt in the morning.</p>
-      <p class="actions"><a class="cta" href="/join">Join the alpha</a><span class="fine">Free · iPhone and Android · 18+</span></p>
+      <p class="actions"><a class="cta" href="/join">Join the alpha</a><span class="fine">Free · iPhone · 18+</span></p>
     </div>
     <div class="fan" aria-label="Three screens from the app">
       {shot("receipt", "The morning-after receipt for a night at Panda and Sons: 79 points", "f1", True)}
@@ -195,7 +195,6 @@ INDEX = f"""
       {shot("map", "The map: amber pins for bars in India", "rise back")}
       {shot("passport", "Your passport: India, Japan, the United Kingdom, Germany and Portugal, with the bar and date of each first night", "rise front")}
     </div>
-    <p class="fine center">Map and passport arrive on iPhone first. Android follows.</p>
   </div>
 </section>
 
@@ -216,7 +215,7 @@ INDEX = f"""
     <div class="chalk rise">
       <h2 id="road">Coming up</h2>
       <ol class="road">
-        <li class="on"><span class="tag">Now</span><b>Alpha</b><span>Invite only. Friends first, a few at a time, for four weeks of real nights out. iPhone and Android.</span></li>
+        <li class="on"><span class="tag">Now</span><b>Alpha</b><span>Invite only. Friends first, a few at a time, for four weeks of real nights out. iPhone only. Android comes later.</span></li>
         <li><span class="tag">Next</span><b>Beta</b><span>Details soon.</span></li>
         <li><span class="tag">Then</span><b>App Store and Google Play</b><span>For everyone over 18.</span></li>
       </ol>
@@ -302,8 +301,8 @@ PRIVACY = f"""
   <li>Your Instagram name, only if you choose to give it. It helps us tell who you are if we do not know your email.</li>
   <li>A yes that you are 18 or over, and a yes that you are happy to get emails about the alpha.</li>
 </ul>
-<p>We use it only to run the alpha: to send your invite through Apple's TestFlight or Google Play, to tell you about new builds and changes to these terms, and to send two short feedback forms, one after your first week and one at the end. We do not send marketing, and we never share or sell your details.</p>
-<p>When you press Sign up, your answers pass through this site's host, Vercel, to a private Google Sheet kept by Suraj Shaw, through Google Apps Script. A short note about the sign-up is emailed to {EMAIL}. To send your invite, your email also goes to Apple or Google, whichever your phone uses. Vercel, Google and Apple act for us here under their own terms, and some of their servers are outside the UK, protected by the safeguards those terms set out. Only Suraj Shaw can see the sheet. Nothing you log in the app is ever added to it.</p>
+<p>We use it only to run the alpha: to send your invite through Apple's TestFlight, to tell Android sign-ups when Android is ready, to tell you about new builds and changes to these terms, and to send two short feedback forms, one after your first week and one at the end. We do not send marketing, and we never share or sell your details.</p>
+<p>When you press Sign up, your answers pass through this site's host, Vercel, to a private Google Sheet kept by Suraj Shaw, through Google Apps Script. A short note about the sign-up is emailed to {EMAIL}. To send your invite, your email also goes to Apple for TestFlight. Vercel, Google and Apple act for us here under their own terms, and some of their servers are outside the UK, protected by the safeguards those terms set out. Only Suraj Shaw can see the sheet. Nothing you log in the app is ever added to it.</p>
 <p>We never ask for your phone number. If you send feedback from TestFlight on iPhone, Apple passes us your message, screenshot, email and device details, under Apple's own terms. The two feedback forms are optional, and each says what it asks before you start.</p>
 <p>We delete your details, and the email notes about them, when the alpha ends, unless you ask to join the beta. If you leave early, tell us and we delete them then. You can see what we hold, correct it, or have it deleted at any time: email <a href="mailto:{EMAIL}?subject=Half%20Past%20sign-up">{EMAIL}</a>. Leaving the alpha does not affect anything on your phone.</p>
 <p>If you are unhappy with how we handle your details, please tell us first. You also have the right to complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
@@ -377,10 +376,10 @@ HELP = """
 TESTING = f"""
 <h2>How testing works</h2>
 <ol class="howto">
-  <li><b>You get an invite by email.</b> On iPhone it comes from Apple's TestFlight. On Android it is a Google Play testing link. Invites go out in small groups, so yours may take a little while.</li>
+  <li><b>You get an invite by email</b> from Apple's TestFlight. The alpha is iPhone only. If you are on Android, we will email you when Android is ready. Invites go out in small groups, so yours may take a little while.</li>
   <li><b>Use it on your nights out for about four weeks.</b> Log each drink, take water breaks, and open your receipt the morning after. Use it however feels natural. That is the test.</li>
   <li><b>Tell us what you think.</b> Email <a href="mailto:{EMAIL}?subject=Half%20Past%20feedback">{EMAIL}</a> any time: what you like, what annoys you, what confuses you. A person reads every message.</li>
-  <li><b>Found a bug?</b> On iPhone, take a screenshot in the app and tap Share Beta Feedback. On Android, email a screenshot and a line on what you tapped. That is all we need.</li>
+  <li><b>Found a bug?</b> Take a screenshot in the app and tap Share Beta Feedback, or email a screenshot and a line on what you tapped. That is all we need.</li>
   <li><b>Two short forms.</b> One after your first week and one at the end. A few minutes each, by email.</li>
   <li><b>The app tells us nothing on its own.</b> No analytics, no tracking. Your nights stay on your phone. We only learn what you choose to send.</li>
 </ol>
@@ -399,12 +398,12 @@ def join_body(notice=""):
         form = f"""<form class="formcard" action="{SIGNUP_ACTION}" method="post" accept-charset="utf-8">
   <p class="field"><label for="name">Your name</label>
     <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required></p>
-  <p class="field"><label for="email">Email <span class="hint">Use the one on your Apple ID (iPhone) or Google account (Android). Your invite goes there.</span></label>
+  <p class="field"><label for="email">Email <span class="hint">Use the one on your Apple ID. Your TestFlight invite goes there.</span></label>
     <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required></p>
   <fieldset class="field"><legend>Which phone?</legend>
     <div class="choices">
       <label class="choice"><input type="radio" name="phone" value="iPhone" required><span>iPhone</span></label>
-      <label class="choice"><input type="radio" name="phone" value="Android"><span>Android</span></label>
+      <label class="choice"><input type="radio" name="phone" value="Android"><span>Android (later)</span></label>
     </div>
   </fieldset>
   <p class="field"><label for="instagram">Instagram <span class="hint">Optional, so we know it is you.</span></label>
@@ -419,7 +418,7 @@ def join_body(notice=""):
 <article class="doc">
 <p class="kicker">Alpha · 18+ only</p>
 <h1>Join the alpha</h1>
-<p class="lede">Half Past tracks your drinks and rewards a steady pace and water breaks. We are looking for 10 to 20 people to try it on real nights out, on iPhone or Android.</p>
+<p class="lede">Half Past tracks your drinks and rewards a steady pace and water breaks. We are looking for 10 to 20 people to try it on real nights out. The alpha is on iPhone. On Android? Sign up anyway and we will tell you when it is ready.</p>
 {notice}
 {form}
 {TESTING}
@@ -431,7 +430,7 @@ THANKS = f"""
 <article class="doc">
 <p class="kicker">Alpha</p>
 <h1>You are on the list</h1>
-<p class="lede">Thank you. We will email you when your invite is ready. Look out for an email from Apple (TestFlight) or Google Play.</p>
+<p class="lede">Thank you. We will email you when your invite is ready. Look out for an email from Apple (TestFlight). On Android, we will email you when Android is ready.</p>
 <p>Nothing after a while? Check your spam folder, or email <a href="mailto:{EMAIL}?subject=Half%20Past%20alpha">{EMAIL}</a>.</p>
 {TESTING}
 </article>
@@ -440,7 +439,7 @@ THANKS = f"""
 PAGES = [
     ("index", "Half Past · Good nights, well kept", "A drink tracker for nights out. Two taps a drink, points for a good pace and for water, a receipt and a map of your nights, and everything kept on your phone. In alpha.", INDEX, True),
     ("privacy", "Privacy · Half Past", "What Half Past keeps, and where: everything stays on your phone and nothing is sent to us. Bar suggestions and the map use Apple Maps on iPhone and Google on Android.", PRIVACY, False),
-    ("join", "Join the alpha · Half Past", "Sign up to test Half Past on your nights out, on iPhone or Android. 18+ only.", join_body(), False),
+    ("join", "Join the alpha · Half Past", "Sign up to test Half Past on your nights out, on iPhone. 18+ only.", join_body(), False),
     ("alpha", "Alpha terms · Half Past", "The terms for Half Past alpha testers: 18+, a test build, drink responsibly, no guarantees.", ALPHA, False),
     ("support", "Support · Half Past", "Get help with the Half Past app, report a bug, or ask about your data.", SUPPORT, False),
     ("help", "Help and advice · Half Past", "Free and confidential alcohol advice and support: 999, NHS, Drinkline, Samaritans and Drinkaware.", HELP, False),
